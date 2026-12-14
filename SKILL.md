@@ -1,6 +1,6 @@
 ---
 name: func_ppt_style
-description: Use when creating, editing, or styling academic conference slides in the FuNCtions Lab style with the officecli CLI. Builds on FunctionsLab_Slides_Template.pptx (Duke Engineering + FuNCtions Lab logos, navy titles) and adds the lab's navy + orange palette, type scale, layout grid, card system, and a talk arc that scales to any length. Triggers on requests to build or restyle a lab/conference .pptx deck, or to make slides look "like SPEAR-BF" or "the FuNCtions Lab presentation".
+description: Use when creating, editing, or styling academic conference slides in the FuNCtions Lab style with the officecli CLI. Builds on FunctionsLab_Slides_Template.pptx (Duke Engineering + FuNCtions Lab logos, navy titles) and adds the lab's navy + orange palette, type scale, layout grid, card system, and a talk arc that scales to any length. Asks the user to choose the output (Claude artifact, PPTX, Google Slides, Keynote, or other) before building. Triggers on requests to build or restyle a lab/conference .pptx deck, or to make slides look "like SPEAR-BF" or "the FuNCtions Lab presentation".
 ---
 
 # FuNCtions Lab Slides (officecli)
@@ -8,6 +8,22 @@ description: Use when creating, editing, or styling academic conference slides i
 Build conference decks from `FunctionsLab_Slides_Template.pptx` (next to this file) using `officecli`. The template supplies the master: white background, Duke Engineering + FuNCtions Lab logos bottom-left, slide number bottom-right, Helvetica Neue, navy bold titles. Everything else (accent strip, title rule, cards, footer) you add per slide with the recipes below.
 
 Run `officecli help pptx <element>` whenever a property name is in doubt.
+
+---
+
+## 0. Ask for the output format first
+
+Before building anything, ask the user (with `AskUserQuestion` when available) which format they want, unless they already said:
+
+| Option | How to build it |
+|---|---|
+| 1. Claude artifact | Create a slides artifact (Artifact tool, `quickstart` with `intent: "slides"`). Apply §2–§4 and §6–§7; convert pt to px with ×2 (1920 × 1080 frame). Recreate the logo strip from the template's images. |
+| 2. PowerPoint (.pptx) | Default. Follow the officecli workflow in §5. |
+| 3. Google Slides | Build the .pptx with §5, then upload it to Google Drive and convert it to Slides (Drive connector, or the user does *File → Import slides*). Check the screenshot afterwards: Google may replace Helvetica Neue with Arial. |
+| 4. Keynote | Build the .pptx with §5, then `open -a Keynote talk.pptx` and save as `.key`. Tell the user to check animations, which Keynote may convert differently. |
+| 5. Others | Ask which tool (e.g. Figma, Beamer, HTML). Use §2–§4 and §6–§7 as a tool-agnostic spec, and build with that tool's own skill or workflow. |
+
+`AskUserQuestion` takes at most 4 options and adds "Other" automatically, so offer options 1–4 and let "Other" cover option 5.
 
 ---
 
