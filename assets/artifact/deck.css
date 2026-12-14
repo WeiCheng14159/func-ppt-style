@@ -12,7 +12,6 @@
 }
 body { font-family: 'Inter', Arial, sans-serif; color: #14202B; }
 section { background: #F7F8FA; padding: 96px 112px 150px; display: flex; flex-direction: column; gap: 32px; counter-increment: page; }
-section.cover { background: #FFFFFF; }
 h1, h2, h3, p { margin: 0; }
 
 /* headings */
@@ -35,16 +34,19 @@ h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weig
 .chip.t { background: #E9EEF6; border: 1px solid #C5D1E6; color: #012169; }
 .fig { background: #FFFFFF; border: 1px solid #DDE3EC; border-radius: 14px; padding: 16px; }
 
-/* footer band */
-.foot { position: absolute; left: 112px; top: 980px; width: 1696px; height: 48px; display: flex; align-items: center; gap: 22px; }
-.foot .duke { width: 71px; height: 40px; object-fit: contain; }
-.foot .fn { width: 62px; height: 40px; object-fit: contain; }
-.foot .ice { width: 44px; height: 44px; object-fit: contain; }
+/* footer band: partner logo row at the bottom left, as in the ARO template (pt x 2) */
+.foot { position: absolute; left: 21px; top: 1023px; width: 1878px; height: 43px; display: flex; align-items: center; gap: 20px; }
+.foot img { height: 43px; object-fit: contain; }
+.foot .lg-duke { width: 124px; }
+.foot .lg-ne { width: 49px; }
+.foot .lg-yale { width: 100px; }
+.foot .lg-ray { width: 161px; }
+.foot .lg-ice { width: 43px; }
 .foot .sp { flex: 1; }
 .foot .meet { font-size: 24px; color: #5B6672; }
 .foot .pg { font-size: 24px; color: #5B6672; width: 40px; text-align: right; }
 .pg::after { content: counter(page); }
-.logopill { background: #FFFFFF; border-radius: 12px; padding: 8px 16px; display: flex; align-items: center; gap: 22px; }
+.sponsor { position: absolute; left: 1578px; top: 987px; width: 320px; height: 86px; display: flex; align-items: center; gap: 22px; }
 
 /* arrival */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }

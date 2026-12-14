@@ -1,6 +1,6 @@
 ---
 name: func_ppt_style
-description: Use when creating, editing, or styling academic or project talk slides in the FuNCtions Lab style. Builds a Claude slides artifact (which downloads as .pptx or PDF) in Duke blue and orange, with Space Grotesk / Inter / JetBrains Mono type, white cover and closing slides, white cards on an off-white canvas, paper figures reused at full size, click-by-click figure reveals, result tables instead of big-number tiles, hand-drawn SVG illustrations, cited footnotes, and the Duke Engineering + FuNCtions Lab (+ project) logos in the footer. Triggers on requests to build or restyle a lab, conference, or sponsor-meeting deck, or to make slides look like "the FuNCtions Lab presentation".
+description: Use when creating, editing, or styling academic or project talk slides in the FuNCtions Lab style. Builds a Claude slides artifact (which downloads as .pptx or PDF) in Duke blue and orange, with Space Grotesk / Inter / JetBrains Mono type, white cover and closing slides, white cards on an off-white canvas, paper figures reused at full size, click-by-click figure reveals, result tables instead of big-number tiles, hand-drawn SVG illustrations, cited footnotes, and a bottom-left row of partner logos plus the project logo on every slide, with sponsor logos bottom-right on the cover (following the sponsor's own template, e.g. ARO). Triggers on requests to build or restyle a lab, conference, or sponsor-meeting deck, or to make slides look like "the FuNCtions Lab presentation".
 ---
 
 # FuNCtions Lab Slides
@@ -11,7 +11,7 @@ Build talks as a **Claude slides artifact**. The artifact presents in the browse
 |---|---|
 | `assets/artifact/deck.css` | The shared stylesheet. Copy it to `project/deck.css` unchanged |
 | `assets/artifact/examples/*.html` | One slide per pattern: cover, two-column, figure reveal, results table, outlook grid, closing |
-| `assets/duke_engineering_logo.png`, `assets/functions_lab_logo.png` | Footer logos. Upload as artifact assets |
+| `assets/duke_engineering_logo.png`, `assets/functions_lab_logo.png` | Lab logos, for decks with no sponsor template. Upload as artifact assets |
 | `scripts/preview_artifact.sh` | Renders slides to PNG with headless Chrome for visual QA |
 | `scripts/new_deck.sh` | Optional officecli template for a native .pptx (§9) |
 
@@ -76,9 +76,10 @@ Nothing the audience reads is below 24 px. If text only fits smaller, cut words 
 
 - Content slides: `section` padding `96px 112px 150px`, a column flex with `gap:32px`, starting with `<div class="head"><p class="eyebrow">…</p><h2>…</h2></div>` so the title sits at the same height on every slide.
 - Lay out the body in **flow** (flex rows and columns, `flex:1`). Pin only the footer, footnotes, and figure overlays.
-- **Footer band** (`.foot`, pinned at y 980): Duke Engineering logo, FuNCtions Lab logo, a project or sponsor logo when there is one, a spacer, the venue name, and the page number (`<p class="pg"></p>`, filled by a CSS counter).
+- **Footer band** (`.foot`, pinned at `left:21px; top:1023px`, 43 px tall): copy the bottom-left logo row from the sponsor's or program's own slide template when there is one (for ARO decks: Duke, Northeastern, Yale and Raytheon from the master slide, cropped as the template crops them), then the project logo (e.g. ICE-CEM), a spacer, the venue name, and the page number (`<p class="pg"></p>`, filled by a CSS counter). Without a template, use the Duke Engineering and FuNCtions Lab logos. Every slide, including the cover and closing, carries the row and the project logo.
+- **Sponsor logos on the cover**: the sponsor template's title-slide logos (for ARO: DEVCOM and the Army Research Office seal) go bottom-right in `.sponsor` at `left:1578px; top:987px`, 86 px tall.
 - **Footnotes** for citations: `<p class="note">` pinned at `left:112px; top:932px`, with a superscript marker (¹) in the text or title. Cite every named external system or paper (software stacks, prior work, a colleague's paper) this way. Put two citations on two lines (`<br>`) starting at `top:900px` so they clear the footer.
-- Cover and closing slides have a plain white background (`style="background:#FFFFFF"`), no footer band, and the three logos in `.logopill` at the bottom left.
+- Cover and closing slides have a plain white background (`style="background:#FFFFFF"`) and the logo row without venue text or page number.
 
 ---
 
@@ -140,7 +141,7 @@ Only when the user needs a .pptx built from scratch rather than the artifact's e
 - [ ] Duke blue + orange; no Duke-blue backgrounds or fills anywhere (cover and closing are plain white); no stripes or accent bars
 - [ ] No enlarged coloured numbers in bordered boxes; results in tables or sentences
 - [ ] No "·" anywhere
-- [ ] Eyebrow + title at the same height on every content slide; footer with logos, venue and page number
+- [ ] Eyebrow + title at the same height on every content slide; the template's logo row plus the project logo on every slide; sponsor logos bottom-right on the cover
 - [ ] Paper figures reused at full size; complex ones revealed click by click
 - [ ] Every citation has a footnote; sponsor or program goals cite their website
 - [ ] Nothing below 24 px; no wrapped numbers in tables
