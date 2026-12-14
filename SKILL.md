@@ -170,7 +170,7 @@ Name every shape you add and address it with `shape[@name=…]` afterwards.
 ```json
 [
  {"command":"set","path":"/slide[2]/shape[1]","props":{"text":"Motivation & Gap"}},
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF · IEEE DySPAN 2026","font":"Helvetica Neue","size":"11","color":"5A6A7A","align":"right","valign":"bottom"}}
+ {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF, IEEE DySPAN 2026","font":"Helvetica Neue","size":"11","color":"5A6A7A","align":"right","valign":"bottom"}}
 ]
 ```
 
@@ -259,7 +259,7 @@ Each row is a role the talk must play. Fold or expand slides to fit the time slo
 ## Checklist
 
 - [ ] Built with `scripts/new_deck.sh`; logos intact and slide numbers in order
-- [ ] Every content slide has a left-aligned title and the footer `<paper short title> · IEEE <venue>`
+- [ ] Every content slide has a left-aligned title and the footer `<paper short title>, IEEE <venue>` (never use the "·" character on a slide)
 - [ ] Sizes follow §3: title 36, headline 18, body 14–16, nothing the audience reads below 14 pt; captions 14 pt `222233`; no "Fig. N."
 - [ ] No color stripes, accent bars, or underlines anywhere
 - [ ] Orange used sparingly (≤ 5 %), on text only
