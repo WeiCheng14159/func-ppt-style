@@ -29,19 +29,19 @@ EOF
 
 {
   echo '['
-  # Cover: title + subtitle, centered (48 pt bold navy title, 24 pt subtitle).
+  # Cover: title + subtitle, centered (56 pt bold navy title, 24 pt subtitle).
   cat <<EOF
  {"command":"add","parent":"/","type":"slide","props":{"layout":"Title Only","title":"Presentation Title"}},
- {"command":"set","path":"/slide[1]/shape[1]","props":{"x":"12pt","y":"70.5pt","width":"936pt","height":"188pt","font":"$FONT","size":"48","bold":"true","color":"$NAVY","align":"center","valign":"middle"}},
+ {"command":"set","path":"/slide[1]/shape[1]","props":{"x":"12pt","y":"70.5pt","width":"936pt","height":"188pt","font":"$FONT","size":"56","bold":"true","color":"$NAVY","align":"center","valign":"middle"}},
  {"command":"add","parent":"/slide[1]","type":"shape","props":{"name":"Subtitle","text":"Tagline\\nAuthors\\nVenue","x":"12pt","y":"291.8pt","width":"936pt","height":"153.6pt","font":"$FONT","size":"24","color":"000000","align":"center","valign":"middle","fill":"none","line":"none"}},
 EOF
   chrome 1
   for ((i = 2; i <= N + 1; i++)); do
     echo ','
-    # Content slide: title placeholder in the template's position (36 pt bold navy, left-aligned).
+    # Content slide: title placeholder in the template's position (32 pt bold navy, left-aligned).
     cat <<EOF
  {"command":"add","parent":"/","type":"slide","props":{"layout":"Title Only","title":"Slide Title"}},
- {"command":"set","path":"/slide[$i]/shape[1]","props":{"x":"30pt","y":"131954","width":"900pt","height":"731646","font":"$FONT","size":"36","bold":"true","color":"$NAVY","align":"left","valign":"middle"}},
+ {"command":"set","path":"/slide[$i]/shape[1]","props":{"x":"30pt","y":"131954","width":"900pt","height":"731646","font":"$FONT","size":"32","bold":"true","color":"$NAVY","align":"left","valign":"middle"}},
 EOF
     chrome "$i"
   done
