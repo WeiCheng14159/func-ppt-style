@@ -5,7 +5,7 @@ description: Use when creating, editing, or styling academic conference slides i
 
 # FuNCtions Lab Slides (officecli)
 
-Build conference decks from `FunctionsLab_Slides_Template.pptx` (next to this file) using `officecli`. The template supplies the master: white background, Duke Engineering + FuNCtions Lab logos bottom-left, slide number bottom-right, Helvetica Neue, navy bold titles. Everything else (accent strip, title rule, cards, footer) you add per slide with the recipes below.
+Build conference decks from `FunctionsLab_Slides_Template.pptx` (next to this file) using `officecli`. The template supplies the master: white background, Duke Engineering + FuNCtions Lab logos bottom-left, slide number bottom-right, Helvetica Neue, navy bold titles. Everything else (title alignment, cards, footer) you add per slide with the recipes below.
 
 Run `officecli help pptx <element>` whenever a property name is in doubt.
 
@@ -17,7 +17,7 @@ Before building anything, ask the user (with `AskUserQuestion` when available) w
 
 | Option | How to build it |
 |---|---|
-| 1. Claude artifact | Create a slides artifact (Artifact tool, `quickstart` with `intent: "slides"`). Apply §2–§4 and §6–§7; convert pt to px with ×2 (1920 × 1080 frame). Recreate the logo strip from the template's images. |
+| 1. Claude artifact | Create a slides artifact (Artifact tool, `quickstart` with `intent: "slides"`). Apply §2–§4 and §6–§7; convert pt to px with ×2 (1920 × 1080 frame). Recreate the bottom-left logos from the template's images. |
 | 2. PowerPoint (.pptx) | Default. Follow the officecli workflow in §5. |
 | 3. Google Slides | Build the .pptx with §5, then upload it to Google Drive and convert it to Slides (Drive connector, or the user does *File → Import slides*). Check the screenshot afterwards: Google may replace Helvetica Neue with Arial. |
 | 4. Keynote | Build the .pptx with §5, then `open -a Keynote talk.pptx` and save as `.key`. Tell the user to check animations, which Keynote may convert differently. |
@@ -45,13 +45,13 @@ Before building anything, ask the user (with `AskUserQuestion` when available) w
 
 | Role | Hex | Use |
 |---|---|---|
-| Navy (primary) | `001F6D` | Titles, headers, dark panels, rules (matches the template title color) |
-| Orange (accent) | `E99824` | Top strip, small dividers, ✗ markers, `→` takeaways. **≤ 5 % of the slide.** |
+| Navy (primary) | `001F6D` | Titles, headers, dark panels (matches the template title color) |
+| Orange (accent) | `E99824` | Text accents only: ✗ markers, `→` takeaways, a highlighted key number. **≤ 5 % of the slide.** |
 | Navy steps 2–4 | `0D3B8C`, `1A56B8`, `2E7AD4` | Headers of numbered cards 02–04 |
 | Venue blue | `00539B` | Venue line on the cover |
 | Light panel | `F4F8FC` | Light card fill |
 | Chip | `E6EEF7` | Pills / chips; sub-line text on dark panels |
-| Border | `D7E4F3` | Card outlines, light dividers |
+| Border | `D7E4F3` | Card outlines |
 | Body text | `222233` | Body copy, figure captions |
 | Muted gray | `5A6A7A` | Italic sub-lines, footer |
 | White | `FFFFFF` | Text on navy |
@@ -82,21 +82,20 @@ The workhorse is a **24 pt bold headline + 20 pt italic sub-line**: one concept,
 ## 4. Slide anatomy
 
 ```
-y=0     ████████████ 4 pt orange top strip (full width) ████████████
 y≈10    Slide title — template placeholder shape[1], set align=left
-y=62    ──────── 1.5 pt navy rule, x=40 → 920 ────────
 y=76    ┌──────────── content area: x 40–920, y 76–476 ────────────┐
 y=476   └──────────────────────────────────────────────────────────┘
 y=489   [Duke][FuNCtions]            footer (12 pt, right-aligned)   #
 ```
 
+- **No color stripes or accent bars** — no top strips, title underlines, side bars, or strips on cards. They read as AI-generated. Separate regions with whitespace, card fills, and thin borders instead.
 - Margins 40 pt left/right; gutters between columns 15–20 pt.
 - Two equal columns: x=40 w=430 and x=490 w=430. Three: w=280 at x=40/340/640. Four: w=207 at x=40/264/488/712.
 
 ### Container types
 
 1. **Light panel** – `roundRect`, fill `F4F8FC`, border `D7E4F3`, header 28 pt navy. Content groups, definitions.
-2. **Dark panel** – `rect` (or `roundRect` with `adj=adj:val 2000`), fill `001F6D`, 4 pt orange strip across its top, white text. Research gap, key numbers, future directions, "frontend agnostic".
+2. **Dark panel** – `rect` (or `roundRect` with `adj=adj:val 2000`), fill `001F6D`, no border, white text. Research gap, key numbers, future directions, "frontend agnostic".
 3. **Numbered card** – a 50 pt navy header bar (steps `001F6D` → `2E7AD4` for cards 1–4) with a small white `ellipse` holding `01`–`04`, over a white body with `D7E4F3` border. Used in 4-up highlight rows.
 
 Use `adj=adj:val 4000` on `roundRect`: the default radius is too round.
@@ -145,8 +144,6 @@ Set the title **before** removing the body placeholder (positions shift after a 
 [
  {"command":"set","path":"/slide[2]/shape[1]","props":{"text":"Motivation & Gap","align":"left"}},
  {"command":"remove","path":"/slide[2]/shape[2]"},
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"TopStrip","x":"0","y":"0","width":"960pt","height":"4pt","fill":"E99824","line":"none"}},
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"TitleRule","x":"40pt","y":"62pt","width":"880pt","height":"1.5pt","fill":"001F6D","line":"none"}},
  {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF · IEEE DySPAN 2026","font":"Helvetica Neue","size":"12","color":"5A6A7A","align":"right","valign":"bottom"}}
 ]
 ```
@@ -162,7 +159,6 @@ Run with `officecli batch "$DECK" --input chrome.json`. A batch is atomic: one f
  {"command":"add","parent":"/slide[2]/shape[@name=Opportunity]","type":"paragraph","props":{"text":"One italic sentence that explains it","size":"20","italic":"true","color":"5A6A7A"}},
 
  {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Gap","x":"490pt","y":"80pt","width":"430pt","height":"390pt","fill":"001F6D","line":"none","valign":"top","margin":"14pt","text":"Research Gap","font":"Helvetica Neue","size":"28","bold":"true","color":"FFFFFF","align":"left"}},
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"GapStrip","x":"490pt","y":"80pt","width":"430pt","height":"4pt","fill":"E99824","line":"none"}},
  {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"✗ Fixed frontends","size":"24","bold":"true","color":"FFFFFF","spaceBefore":"12pt"}},
  {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"Antennas cannot be swapped","size":"20","italic":"true","color":"E6EEF7"}},
 
@@ -206,8 +202,8 @@ Each row is a role the talk must play. Fold or expand slides to fit the time slo
 | Role | Layout |
 |---|---|
 | Cover | Title, tagline, authors, venue; faded photo of the real setup behind |
-| Motivation & Gap | Light "Opportunity" panel left, dark "Gap" panel right; optional bottom strip of 3 technology chips + board photo |
-| Key Contributions | 4 numbered cards (≤ 5 bullet pairs each) + a bottom strip with the headline metric |
+| Motivation & Gap | Light "Opportunity" panel left, dark "Gap" panel right; optional bottom row of 3 technology chips + board photo |
+| Key Contributions | 4 numbered cards (≤ 5 bullet pairs each) + one line below stating the headline metric |
 | Architecture overview | Large block diagram + 3 callout chips below |
 | Architecture zoom (optional) | Copy of the overview with non-focus parts dimmed; first slides to drop when long |
 | Software stack | Framework block diagram + "Key Knobs" side panel |
@@ -236,9 +232,10 @@ Each row is a role the talk must play. Fold or expand slides to fit the time slo
 ## Checklist
 
 - [ ] Built from `FunctionsLab_Slides_Template.pptx`; logos and slide numbers intact
-- [ ] Every content slide has the orange top strip, left-aligned title, navy rule, and footer `<paper short title> · IEEE <venue>`
+- [ ] Every content slide has a left-aligned title and the footer `<paper short title> · IEEE <venue>`
 - [ ] Readable text ≥ 18 pt; captions 18 pt `222233`; no "Fig. N."
-- [ ] Orange used sparingly (≤ 5 %)
+- [ ] No color stripes, accent bars, or underlines anywhere
+- [ ] Orange used sparingly (≤ 5 %), on text only
 - [ ] Nothing in the logo zone (y > 480 pt, x < 185 pt)
 - [ ] Every abbreviation expanded on first use; "Frontend agnostic" wording identical everywhere
 - [ ] `validate` passes, `view issues` is clean, screenshot reviewed
