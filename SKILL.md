@@ -105,7 +105,7 @@ Other rules that made decks work:
 
 `deck.css` defines `.fragment` (hidden until its click), `.hl` (an orange highlight box pinned over a figure, with a `.tag` number) and `.step` (a numbered list entry). Give a highlight box and its list entry the same `data-fragment-index`. Earlier steps fade to 45–50 % opacity and the current one stays full.
 
-To place a box over a component of a figure drawn at `(FX, FY)` with width `FW`, use `s = FW / figure_width_px` and set `left = FX + x·s`, `top = FY + y·s`, `width = w·s`, `height = h·s` for the component's box `(x, y, w, h)` in the figure's own pixels, padded by about 6 px. Narrate in the same order in the speaker notes. Reveals play in Present mode; PDF and PPTX exports show the final state.
+To place a box over a component of a figure drawn at `(FX, FY)` with width `FW`, use `s = FW / figure_width_px` and set `left = FX + x × s`, `top = FY + y × s`, `width = w × s`, `height = h × s` for the component's box `(x, y, w, h)` in the figure's own pixels, padded by about 6 px. Narrate in the same order in the speaker notes. Reveals play in Present mode; PDF and PPTX exports show the final state.
 
 ---
 
