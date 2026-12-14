@@ -1,6 +1,6 @@
 ---
 name: func_ppt_style
-description: Use when creating, editing, or styling academic or project talk slides in the FuNCtions Lab style. Builds a Claude slides artifact (which downloads as .pptx or PDF) in Duke blue and orange, with Space Grotesk / Inter / JetBrains Mono type, white cards on an off-white canvas, paper figures reused at full size, click-by-click figure reveals, result tables instead of big-number tiles, hand-drawn SVG illustrations, cited footnotes, and the Duke Engineering + FuNCtions Lab (+ project) logos in the footer. Triggers on requests to build or restyle a lab, conference, or sponsor-meeting deck, or to make slides look like "the FuNCtions Lab presentation".
+description: Use when creating, editing, or styling academic or project talk slides in the FuNCtions Lab style. Builds a Claude slides artifact (which downloads as .pptx or PDF) in Duke blue and orange, with Space Grotesk / Inter / JetBrains Mono type, white cover and closing slides, white cards on an off-white canvas, paper figures reused at full size, click-by-click figure reveals, result tables instead of big-number tiles, hand-drawn SVG illustrations, cited footnotes, and the Duke Engineering + FuNCtions Lab (+ project) logos in the footer. Triggers on requests to build or restyle a lab, conference, or sponsor-meeting deck, or to make slides look like "the FuNCtions Lab presentation".
 ---
 
 # FuNCtions Lab Slides
@@ -33,18 +33,18 @@ Build talks as a **Claude slides artifact**. The artifact presents in the browse
 
 | Role | Hex | Use |
 |---|---|---|
-| Duke blue | `#012169` | Titles, headings, labels, table headers, diagram objects, cover and closing slide backgrounds |
+| Duke blue | `#012169` | Titles (including the cover title), headings, labels, table headers, diagram objects |
 | Orange | `#E99824` | Eyebrow labels, click highlights, arrows and signals in diagrams, numbered step badges |
 | Ink | `#14202B` | Body text |
 | Muted | `#5B6672` | Detail lines, captions, footnotes, footer |
 | Canvas | `#F7F8FA` | Content slide background |
-| White | `#FFFFFF` | Cards, figure frames |
+| White | `#FFFFFF` | Cover and closing slide backgrounds, cards, figure frames |
 | Line | `#DDE3EC` | Card borders, rules |
 | Blue tint | `#E9EEF6` | Table header rows, the one tinted panel on a slide |
 | Orange tint | `#FDF3E4` | Highlighted table rows (e.g. "our system") |
 
 **Rules:**
-- **No Duke-blue fills behind text blocks** on content slides. Blue backgrounds are only for the cover and the closing slide.
+- **No Duke-blue backgrounds anywhere**: not behind text blocks, and not on the cover or closing slide. Those two are plain white (`background:#FFFFFF`) with no photo or pattern behind the text.
 - **No stripes or accent bars**: no top strips, title underlines, side bars, or coloured card edges. Separate with whitespace, white cards and thin `#DDE3EC` borders.
 - **No enlarged coloured numbers in bordered boxes** (no "big number" stat tiles). Put results in tables or in a sentence; bold a value inline if it must stand out.
 - **Never use the "·" character** anywhere on a slide, including the footer.
@@ -56,8 +56,9 @@ Build talks as a **Claude slides artifact**. The artifact presents in the browse
 
 | Element | Size | Face, weight | Color |
 |---|---|---|---|
-| Cover title | 150 | Space Grotesk 600, letter-spacing −4 px | White |
-| Cover tagline | 44 | Inter | `#D5DEEC` |
+| Cover title | 150 | Space Grotesk 600, letter-spacing −4 px | Duke blue |
+| Cover tagline | 44 | Inter | `#3A4A66` |
+| Cover authors / affiliation and date | 32 / 26 | Inter 600 / Inter | Ink / muted |
 | Eyebrow (section label above the title) | 24 | Inter 600, caps, letter-spacing 3 px | Orange |
 | Slide title (`h2`) | 56 | Space Grotesk 600 | Duke blue |
 | Card or step heading (`h3`, `.k`) | 28–32 | Space Grotesk 600 | Duke blue |
@@ -76,8 +77,8 @@ Nothing the audience reads is below 24 px. If text only fits smaller, cut words 
 - Content slides: `section` padding `96px 112px 150px`, a column flex with `gap:32px`, starting with `<div class="head"><p class="eyebrow">…</p><h2>…</h2></div>` so the title sits at the same height on every slide.
 - Lay out the body in **flow** (flex rows and columns, `flex:1`). Pin only the footer, footnotes, and figure overlays.
 - **Footer band** (`.foot`, pinned at y 980): Duke Engineering logo, FuNCtions Lab logo, a project or sponsor logo when there is one, a spacer, the venue name, and the page number (`<p class="pg"></p>`, filled by a CSS counter).
-- **Footnotes** for citations: `<p class="note">` pinned at `left:112px; top:932px`, with a superscript marker (¹) in the text or title.
-- Cover and closing slides use `class="dark"` and put the logos on a white pill (`.logopill`) at the bottom left.
+- **Footnotes** for citations: `<p class="note">` pinned at `left:112px; top:932px`, with a superscript marker (¹) in the text or title. Cite every named external system or paper (software stacks, prior work, a colleague's paper) this way. Put two citations on two lines (`<br>`) starting at `top:900px` so they clear the footer.
+- Cover and closing slides have a plain white background (`style="background:#FFFFFF"`), no footer band, and the three logos in `.logopill` at the bottom left.
 
 ---
 
@@ -90,7 +91,7 @@ Nothing the audience reads is below 24 px. If text only fits smaller, cut words 
 | `figure-reveal.html` | System architecture from the paper | Full figure on the left; one click per component lights an orange box on the figure and a numbered entry on the right; earlier ones dim |
 | `results-table.html` | Evaluation | Setup row with photos, pipeline of white cards joined by `→`, results in a plain table with units in the caption |
 | `outlook-grid.html` | Future work, program alignment | 2 × 2 cards, each a hand-drawn SVG illustration beside label, next step and "Builds on"; cite the program website |
-| `closing.html` | Q & A | "Questions?", QR code to the repository, a white card listing what is supported or released |
+| `closing.html` | Q & A | White background, "Questions?" in Duke blue, bordered QR code to the repository, an off-white card listing what is supported or released |
 
 Other rules that made decks work:
 - **Reuse the paper's figures and plots** at full size in a white `.fig` frame with a one-line caption below. Do not crop the figure to make room for callouts; reveal parts with click highlights instead.
@@ -136,7 +137,7 @@ Only when the user needs a .pptx built from scratch rather than the artifact's e
 ## Checklist
 
 - [ ] Plan confirmed with the user before building
-- [ ] Duke blue + orange; no Duke-blue fills behind text on content slides; no stripes or accent bars
+- [ ] Duke blue + orange; no Duke-blue backgrounds or fills anywhere (cover and closing are plain white); no stripes or accent bars
 - [ ] No enlarged coloured numbers in bordered boxes; results in tables or sentences
 - [ ] No "·" anywhere
 - [ ] Eyebrow + title at the same height on every content slide; footer with logos, venue and page number

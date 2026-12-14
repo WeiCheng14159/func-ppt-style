@@ -12,7 +12,7 @@
 }
 body { font-family: 'Inter', Arial, sans-serif; color: #14202B; }
 section { background: #F7F8FA; padding: 96px 112px 150px; display: flex; flex-direction: column; gap: 32px; counter-increment: page; }
-section.dark { background: #012169; color: #EEF2F8; }
+section.cover { background: #FFFFFF; }
 h1, h2, h3, p { margin: 0; }
 
 /* headings */
