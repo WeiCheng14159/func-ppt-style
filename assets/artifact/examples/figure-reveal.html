@@ -1,0 +1,25 @@
+<!-- Architecture slide: the paper figure shown in full, then one click per component.
+     Each click shows an orange box over the component (.hl) and the matching numbered entry on the right (.step);
+     both share a data-fragment-index. Earlier boxes and entries dim, the current one stays at full strength.
+     Box coordinates: figure placed at (FX, FY) with width FW; a component at (x, y, w, h) in the figure's own pixels
+     maps to left = FX + x*s, top = FY + y*s, width = w*s, height = h*s, with s = FW / figure_width. Pad each box by ~6 px. -->
+<section id="architecture" data-transition="fade">
+<div class="head"><p class="eyebrow">System</p><h2>{{TITLE}}</h2></div>
+
+<div class="fig fade" style="--i:0; position:absolute; left:104px; top:228px; width:1256px; height:661px; box-sizing:border-box; padding:7px;">
+  <img style="width:1240px; height:645px; object-fit:contain;" src="{{FIGURE}}" alt="{{FIGURE_ALT}}">
+</div>
+
+<div class="hl fragment" data-fragment-index="1" style="left:852px; top:276px; width:479px; height:159px;"><p class="tag">1</p></div>
+<div class="hl fragment" data-fragment-index="2" style="left:852px; top:452px; width:479px; height:336px;"><p class="tag">2</p></div>
+<div class="hl fragment" data-fragment-index="3" style="left:125px; top:276px; width:609px; height:82px;"><p class="tag">3</p></div>
+
+<div style="position:absolute; left:1392px; top:236px; width:416px; display:flex; flex-direction:column; gap:22px;">
+  <div class="step fragment" data-fragment-index="1"><p class="n">1</p><div><p class="k">Component one</p><p class="d">Short concrete detail</p></div></div>
+  <div class="step fragment" data-fragment-index="2"><p class="n">2</p><div><p class="k">Component two</p><p class="d">Short concrete detail</p></div></div>
+  <div class="step fragment" data-fragment-index="3"><p class="n">3</p><div><p class="k">Component three</p><p class="d">Short concrete detail</p></div></div>
+</div>
+
+<div class="foot"><img class="duke" src="{{DUKE_LOGO}}" alt="Duke Engineering logo"><img class="fn" src="{{LAB_LOGO}}" alt="FuNCtions Lab logo"><img class="ice" src="{{PROJECT_LOGO}}" alt="Project logo"><div class="sp"></div><p class="meet">{{VENUE}}</p><p class="pg"></p></div>
+<aside>Narrate in the click order: (1) … (2) … (3) …</aside>
+</section>

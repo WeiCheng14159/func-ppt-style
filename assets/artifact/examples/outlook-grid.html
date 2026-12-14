@@ -1,0 +1,25 @@
+<!-- Outlook slide: a 2 x 2 grid of cards, each with a small hand-drawn SVG illustration (no text inside the SVG)
+     beside a label, the next step, and what it builds on. Cite the source of the goals in a footnote. -->
+<section id="outlook" data-transition="fade">
+<div class="head"><p class="eyebrow">Outlook</p><h2>What comes next¹</h2></div>
+
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; flex:1;">
+  <div class="card in" style="--i:0; padding:22px 28px; display:flex; align-items:center; gap:28px;">
+    <svg style="width:360px; height:190px;" width="360" height="190" viewBox="0 0 370 190" aria-label="Describe the illustration">
+      <!-- Shapes only: Duke blue #012169 for objects, orange #E99824 for signals and highlights, #C5D1E6 and #5B6672 for secondary lines. -->
+      <rect x="42" y="150" width="36" height="22" rx="3" fill="#012169"/>
+      <line x1="60" y1="150" x2="300" y2="52" stroke="#E99824" stroke-width="2"/>
+    </svg>
+    <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+      <p class="label">Thrust name</p>
+      <p class="tx" style="font-weight:600; color:#012169;">What comes next, in one sentence</p>
+      <p class="mu">Builds on: what exists today</p>
+    </div>
+  </div>
+  <!-- three more cards alike -->
+</div>
+
+<p class="note" style="position:absolute; left:112px; top:932px; width:1696px;">¹ Source of the goals, e.g. the program’s research page URL</p>
+<div class="foot"><img class="duke" src="{{DUKE_LOGO}}" alt="Duke Engineering logo"><img class="fn" src="{{LAB_LOGO}}" alt="FuNCtions Lab logo"><img class="ice" src="{{PROJECT_LOGO}}" alt="Project logo"><div class="sp"></div><p class="meet">{{VENUE}}</p><p class="pg"></p></div>
+<aside>{{SPEAKER_NOTES}}</aside>
+</section>

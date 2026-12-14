@@ -1,0 +1,36 @@
+<!-- Results slide: setup row, a pipeline of white cards joined by arrows, and the numbers in a plain table.
+     Never put enlarged coloured numbers inside bordered boxes; results go in tables or in running text. -->
+<section id="results" data-transition="fade">
+<div class="head"><p class="eyebrow">Evaluation</p><h2>{{TITLE}}</h2></div>
+
+<div class="card in" style="--i:0; padding:18px 32px; display:flex; align-items:center; gap:32px;">
+  <img style="width:180px; height:56px; object-fit:contain;" src="{{HOST_PHOTO}}" alt="Host">
+  <div style="display:flex; flex-direction:column; gap:2px;"><h3>Host</h3><p class="mu">Role and key spec</p></div>
+  <p class="chip t">Link between them</p>
+  <img style="width:84px; height:84px; object-fit:contain;" src="{{RADIO_PHOTO}}" alt="Radio">
+  <div style="display:flex; flex-direction:column; gap:2px;"><h3>Radio</h3><p class="mu">Carrier, rate, setup</p></div>
+</div>
+
+<div class="in" style="--i:1; display:flex; flex-direction:column; gap:14px;">
+  <p class="label" style="color:#5B6672;">Processing pipeline</p>
+  <div style="display:flex; align-items:stretch;">
+    <div class="card" style="flex:1; padding:20px 22px; display:flex; flex-direction:column; gap:6px;"><h3>Step 1</h3><p class="mu">What it does</p></div>
+    <p style="width:44px; font-size:32px; color:#012169; text-align:center; align-self:center;">→</p>
+    <div class="card" style="flex:1; padding:20px 22px; display:flex; flex-direction:column; gap:6px;"><h3>Step 2</h3><p class="mu">What it does</p></div>
+    <p style="width:44px; font-size:32px; color:#012169; text-align:center; align-self:center;">→</p>
+    <div class="card" style="flex:1; padding:20px 22px; display:flex; flex-direction:column; gap:6px;"><h3>Step 3</h3><p class="mu">What it does</p></div>
+  </div>
+</div>
+
+<div class="in" style="--i:2; display:flex; gap:40px; align-items:flex-start;">
+  <table class="data" style="width:1100px; font-variant-numeric:tabular-nums;">
+    <tr style="background:#E9EEF6;"><th style="width:46%;">Result</th><th style="width:27%; text-align:right;">Config A</th><th style="width:27%; text-align:right;">Config B</th></tr>
+    <tr><td>Throughput</td><td>115 Mb/s</td><td>230 Mb/s</td></tr>
+    <tr><td>Error metric</td><td>2.0%</td><td>2.0%</td></tr>
+  </table>
+  <p class="mu" style="flex:1;">How the numbers were measured.</p>
+</div>
+
+<div class="foot"><img class="duke" src="{{DUKE_LOGO}}" alt="Duke Engineering logo"><img class="fn" src="{{LAB_LOGO}}" alt="FuNCtions Lab logo"><img class="ice" src="{{PROJECT_LOGO}}" alt="Project logo"><div class="sp"></div><p class="meet">{{VENUE}}</p><p class="pg"></p></div>
+<aside>{{SPEAKER_NOTES}}</aside>
+</section>

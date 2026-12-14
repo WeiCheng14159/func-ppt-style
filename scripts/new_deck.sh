@@ -12,7 +12,7 @@ ASSETS="$(cd "$(dirname "$0")/../assets" && pwd)"
 DUKE="$ASSETS/duke_engineering_logo.png"
 LAB="$ASSETS/functions_lab_logo.png"
 FONT="Helvetica Neue"
-NAVY="001F6D"
+NAVY="012169"
 
 [ -e "$OUT" ] && { echo "refusing to overwrite $OUT" >&2; exit 1; }
 officecli create "$OUT" >/dev/null
@@ -38,10 +38,10 @@ EOF
   chrome 1
   for ((i = 2; i <= N + 1; i++)); do
     echo ','
-    # Content slide: title placeholder in the template's position (32 pt bold navy, left-aligned).
+    # Content slide: title placeholder in the template's position (28 pt bold navy, left-aligned).
     cat <<EOF
  {"command":"add","parent":"/","type":"slide","props":{"layout":"Title Only","title":"Slide Title"}},
- {"command":"set","path":"/slide[$i]/shape[1]","props":{"x":"30pt","y":"131954","width":"900pt","height":"731646","font":"$FONT","size":"32","bold":"true","color":"$NAVY","align":"left","valign":"middle"}},
+ {"command":"set","path":"/slide[$i]/shape[1]","props":{"x":"30pt","y":"131954","width":"900pt","height":"731646","font":"$FONT","size":"28","bold":"true","color":"$NAVY","align":"left","valign":"middle"}},
 EOF
     chrome "$i"
   done
