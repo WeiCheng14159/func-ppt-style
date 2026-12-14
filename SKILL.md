@@ -42,9 +42,9 @@ Before building anything, ask the user (with `AskUserQuestion` when available) w
 | Slide size | 960 × 540 pt (16:9, 13.33 × 7.5 in). **All coordinates below are in pt.** |
 | Background | White |
 | Font | Helvetica Neue |
-| Cover title | x 12, y 70.5, 936 × 188, 54 pt bold navy, centered |
+| Cover title | x 12, y 70.5, 936 × 188, 48 pt bold navy, centered |
 | Cover subtitle | x 12, y 291.8, 936 × 153.6, 24 pt, centered |
-| Content title | x 30, y 10.4, 900 × 57.6, 40 pt bold navy, left-aligned |
+| Content title | x 30, y 10.4, 900 × 57.6, 36 pt bold navy, left-aligned |
 | Duke logo | x 16.9, y 489.4, 76.6 × 43.2 |
 | FuNCtions Lab logo | x 110.2, y 489.4, 67.6 × 43.2 |
 | Slide number | x 905.3, y 508, 42.7 × 28.75, 16 pt black, right-aligned |
@@ -74,22 +74,31 @@ In a deck from `new_deck.sh`: `shape[1]` is the title on every slide; the cover 
 
 ## 3. Type scale (pt, on the 960 × 540 slide)
 
+Sizes follow the general PowerPoint design guidance (titles 36–44 pt, section headers 20–24 pt, body 14–16 pt, captions 10–12 pt). Larger text crowds the slide and makes every element shout; hierarchy comes from contrast between sizes, not from making everything big.
+
 | Element | Size | Style | Color |
 |---|---|---|---|
-| Cover title | 54 | Bold | Navy |
-| Cover subtitle / tagline | 28 | Regular | Navy |
-| Cover authors | 20 | Regular | `222233` |
-| Cover venue | 22 | Bold | `00539B` |
-| Slide title | 40 | Bold (template default) | Navy |
-| Panel / card header | 28 | Bold | Navy, or white on dark |
-| Bullet headline | 24 | Bold | Navy, or white on dark |
-| Bullet sub-line | 20 | Italic | `5A6A7A`, or `E6EEF7` on dark |
-| Figure caption | 18 | Regular | `222233` |
-| Chip / pill | 18 | Regular or Bold | Navy / white |
-| Footer | 12 | Regular | `5A6A7A` |
+| Cover title | 48 | Bold | Navy |
+| Cover subtitle / tagline | 24 | Regular | Navy |
+| Cover authors | 18 | Regular | `222233` |
+| Cover venue | 20 | Bold | `00539B` |
+| Slide title | 36 | Bold | Navy |
+| Panel / card header | 22 | Bold | Navy, or white on dark |
+| Bullet headline | 18 | Bold | Navy, or white on dark |
+| Bullet sub-line | 16 | Italic | `5A6A7A`, or `E6EEF7` on dark |
+| Body text | 14–16 | Regular | `222233` |
+| Key number (stat callout) | 32–40 | Bold | Navy |
+| Figure caption | 14 | Regular | `222233` |
+| Chip / pill | 14 | Bold | Navy / white |
+| Plot axes, badge numbers | 11–12 | Regular | `5A6A7A` |
+| Footer | 11 | Regular | `5A6A7A` |
 
-**Rule:** anything the audience must read is **≥ 18 pt**. Only footers, badge numbers, and plot axes go smaller.
-The workhorse is a **24 pt bold headline + 20 pt italic sub-line**: one concept, one explanation.
+**Rules:**
+- Anything the audience must read is **≥ 14 pt**; only footers, axis labels, and badge numbers go smaller (never below 10 pt).
+- The workhorse is an **18 pt bold headline + 16 pt italic sub-line**: one concept, one explanation.
+- Bold is for titles, headers, headlines, and key numbers only. Body text, captions, and sub-lines stay regular or italic.
+- If text does not fit, cut words or split the slide; never grow the font to fill space or shrink below the floor.
+- For a Claude artifact (1920 × 1080 px), multiply every size by 2 (title 72 px, body 28–32 px, footer 22–24 px).
 
 ---
 
@@ -108,7 +117,7 @@ y=489   [Duke][FuNCtions]            footer (12 pt, right-aligned)   #
 
 ### Container types
 
-1. **Light panel** – `roundRect`, fill `F4F8FC`, border `D7E4F3`, header 28 pt navy. Content groups, definitions.
+1. **Light panel** – `roundRect`, fill `F4F8FC`, border `D7E4F3`, header 22 pt navy. Content groups, definitions.
 2. **Dark panel** – `rect` (or `roundRect` with `adj=adj:val 2000`), fill `001F6D`, no border, white text. Research gap, key numbers, future directions, "frontend agnostic".
 3. **Numbered card** – a 50 pt navy header bar (steps `001F6D` → `2E7AD4` for cards 1–4) with a small white `ellipse` holding `01`–`04`, over a white body with `D7E4F3` border. Used in 4-up highlight rows.
 
@@ -142,7 +151,7 @@ Slide numbers are plain text, so renumber after inserting, deleting, or reorderi
 ### Step 2 – Fill the cover
 
 ```bash
-officecli set "$DECK" '/slide[1]/shape[1]' --prop text="SPEAR-BF" --prop size=54
+officecli set "$DECK" '/slide[1]/shape[1]' --prop text="SPEAR-BF" --prop size=48
 officecli set "$DECK" '/slide[1]/shape[@name=Subtitle]' --prop text="One-line tagline\nAuthor A, Author B, Author C\nIEEE DySPAN 2026"
 ```
 
@@ -161,7 +170,7 @@ Name every shape you add and address it with `shape[@name=…]` afterwards.
 ```json
 [
  {"command":"set","path":"/slide[2]/shape[1]","props":{"text":"Motivation & Gap"}},
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF · IEEE DySPAN 2026","font":"Helvetica Neue","size":"12","color":"5A6A7A","align":"right","valign":"bottom"}}
+ {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF · IEEE DySPAN 2026","font":"Helvetica Neue","size":"11","color":"5A6A7A","align":"right","valign":"bottom"}}
 ]
 ```
 
@@ -171,13 +180,13 @@ Run with `officecli batch "$DECK" --input chrome.json`. A batch is atomic: one f
 
 ```json
 [
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Opportunity","geometry":"roundRect","adj":"adj:val 4000","x":"40pt","y":"80pt","width":"430pt","height":"390pt","fill":"F4F8FC","line":"D7E4F3","valign":"top","margin":"14pt","text":"Opportunity","font":"Helvetica Neue","size":"28","bold":"true","color":"001F6D","align":"left"}},
- {"command":"add","parent":"/slide[2]/shape[@name=Opportunity]","type":"paragraph","props":{"text":"Bold headline","size":"24","bold":"true","color":"001F6D","spaceBefore":"12pt"}},
- {"command":"add","parent":"/slide[2]/shape[@name=Opportunity]","type":"paragraph","props":{"text":"One italic sentence that explains it","size":"20","italic":"true","color":"5A6A7A"}},
+ {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Opportunity","geometry":"roundRect","adj":"adj:val 4000","x":"40pt","y":"80pt","width":"430pt","height":"390pt","fill":"F4F8FC","line":"D7E4F3","valign":"top","margin":"14pt","text":"Opportunity","font":"Helvetica Neue","size":"22","bold":"true","color":"001F6D","align":"left"}},
+ {"command":"add","parent":"/slide[2]/shape[@name=Opportunity]","type":"paragraph","props":{"text":"Bold headline","size":"18","bold":"true","color":"001F6D","spaceBefore":"12pt"}},
+ {"command":"add","parent":"/slide[2]/shape[@name=Opportunity]","type":"paragraph","props":{"text":"One italic sentence that explains it","size":"16","italic":"true","color":"5A6A7A"}},
 
- {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Gap","x":"490pt","y":"80pt","width":"430pt","height":"390pt","fill":"001F6D","line":"none","valign":"top","margin":"14pt","text":"Research Gap","font":"Helvetica Neue","size":"28","bold":"true","color":"FFFFFF","align":"left"}},
- {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"✗ Fixed frontends","size":"24","bold":"true","color":"FFFFFF","spaceBefore":"12pt"}},
- {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"Antennas cannot be swapped","size":"20","italic":"true","color":"E6EEF7"}},
+ {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Gap","x":"490pt","y":"80pt","width":"430pt","height":"390pt","fill":"001F6D","line":"none","valign":"top","margin":"14pt","text":"Research Gap","font":"Helvetica Neue","size":"22","bold":"true","color":"FFFFFF","align":"left"}},
+ {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"✗ Fixed frontends","size":"18","bold":"true","color":"FFFFFF","spaceBefore":"12pt"}},
+ {"command":"add","parent":"/slide[2]/shape[@name=Gap]","type":"paragraph","props":{"text":"Antennas cannot be swapped","size":"16","italic":"true","color":"E6EEF7"}},
 
  {"command":"add","parent":"/slide[2]","type":"picture","props":{"src":"/abs/path/setup.png","x":"60pt","y":"250pt","width":"300pt","height":"169pt","alt":"Lab setup"}},
  {"command":"add","parent":"/slide[2]","type":"notes","props":{"text":"Speaker notes"}}
@@ -207,8 +216,8 @@ Check the screenshot for overlaps, text overflow, and anything intruding on the 
 
 - **Block diagrams:** draw them with native shapes and connectors, never as one image, so they stay editable and sharp. Show hierarchy by fill: base layer (e.g. hardware) navy, middle layers `F4F8FC`, top layer (applications) orange. Group columns in a rounded outline. For vertical edge labels use `textDirection=vertical90`.
 - **Photos / schematics:** give one or two figures about 50–60 % of the slide, keep the native aspect ratio (set width and height from the image's ratio), and put a "Key Numbers" dark panel beside them.
-- **Captions:** one line under the figure, 18 pt `222233`. No "Fig. N." prefix.
-- **Data plots:** make them with the `func_fig_style` skill (PNG ≥ 300 DPI). A 2 × 2 grid (two configs × two metrics) gets 18 pt navy bold row/column labels and a "Key Numbers" dark panel on the right that quotes the headline numbers verbatim (e.g. "16-QAM ✓ 10.79 % EVM @ 28.99 dB").
+- **Captions:** one line under the figure, 14 pt `222233`. No "Fig. N." prefix.
+- **Data plots:** make them with the `func_fig_style` skill (PNG ≥ 300 DPI). A 2 × 2 grid (two configs × two metrics) gets 14 pt navy bold row/column labels and a "Key Numbers" dark panel on the right that quotes the headline numbers verbatim (e.g. "16-QAM ✓ 10.79 % EVM @ 28.99 dB").
 
 ---
 
@@ -251,7 +260,7 @@ Each row is a role the talk must play. Fold or expand slides to fit the time slo
 
 - [ ] Built with `scripts/new_deck.sh`; logos intact and slide numbers in order
 - [ ] Every content slide has a left-aligned title and the footer `<paper short title> · IEEE <venue>`
-- [ ] Readable text ≥ 18 pt; captions 18 pt `222233`; no "Fig. N."
+- [ ] Sizes follow §3: title 36, headline 18, body 14–16, nothing the audience reads below 14 pt; captions 14 pt `222233`; no "Fig. N."
 - [ ] No color stripes, accent bars, or underlines anywhere
 - [ ] Orange used sparingly (≤ 5 %), on text only
 - [ ] Nothing in the logo zone (y > 480 pt, x < 185 pt)
