@@ -1,11 +1,19 @@
 ---
 name: func_ppt_style
-description: Use when creating, editing, or styling academic conference slides in the FuNCtions Lab style with the officecli CLI. Builds on FunctionsLab_Slides_Template.pptx (Duke Engineering + FuNCtions Lab logos, navy titles) and adds the lab's navy + orange palette, type scale, layout grid, card system, and a talk arc that scales to any length. Asks the user to choose the output (Claude artifact, PPTX, Google Slides, Keynote, or other) before building. Triggers on requests to build or restyle a lab/conference .pptx deck, or to make slides look "like SPEAR-BF" or "the FuNCtions Lab presentation".
+description: Use when creating, editing, or styling academic conference slides in the FuNCtions Lab style with the officecli CLI. Recreates the lab template (Duke Engineering + FuNCtions Lab logos, navy titles) from bundled assets and adds the lab's navy + orange palette, type scale, layout grid, card system, and a talk arc that scales to any length. Asks the user to choose the output (Claude artifact, PPTX, Google Slides, Keynote, or other) before building. Triggers on requests to build or restyle a lab/conference .pptx deck, or to make slides look "like SPEAR-BF" or "the FuNCtions Lab presentation".
 ---
 
 # FuNCtions Lab Slides (officecli)
 
-Build conference decks from `FunctionsLab_Slides_Template.pptx` (next to this file) using `officecli`. The template supplies the master: white background, Duke Engineering + FuNCtions Lab logos bottom-left, slide number bottom-right, Helvetica Neue, navy bold titles. Everything else (title alignment, cards, footer) you add per slide with the recipes below.
+Build conference decks with `officecli`. The lab template (`FunctionsLab_Slides_Template.pptx`) is not shipped; this skill recreates it from its assets:
+
+| File | What it is |
+|---|---|
+| `assets/duke_engineering_logo.png` | Duke Engineering logo (1331 × 751 px) |
+| `assets/functions_lab_logo.png` | FuNCtions Lab logo (720 × 461 px) |
+| `scripts/new_deck.sh` | Builds a blank deck matching the template: cover + N content slides, logos, slide numbers |
+
+Everything else (cards, footer, figures) you add per slide with the recipes below.
 
 Run `officecli help pptx <element>` whenever a property name is in doubt.
 
@@ -17,7 +25,7 @@ Before building anything, ask the user (with `AskUserQuestion` when available) w
 
 | Option | How to build it |
 |---|---|
-| 1. Claude artifact | Create a slides artifact (Artifact tool, `quickstart` with `intent: "slides"`). Apply §2–§4 and §6–§7; convert pt to px with ×2 (1920 × 1080 frame). Recreate the bottom-left logos from the template's images. |
+| 1. Claude artifact | Create a slides artifact (Artifact tool, `quickstart` with `intent: "slides"`). Apply §2–§4 and §6–§7; convert pt to px with ×2 (1920 × 1080 frame). Place the two logos from `assets/` bottom-left as in §1. |
 | 2. PowerPoint (.pptx) | Default. Follow the officecli workflow in §5. |
 | 3. Google Slides | Build the .pptx with §5, then upload it to Google Drive and convert it to Slides (Drive connector, or the user does *File → Import slides*). Check the screenshot afterwards: Google may replace Helvetica Neue with Arial. |
 | 4. Keynote | Build the .pptx with §5, then `open -a Keynote talk.pptx` and save as `.key`. Tell the user to check animations, which Keynote may convert differently. |
@@ -27,17 +35,23 @@ Before building anything, ask the user (with `AskUserQuestion` when available) w
 
 ---
 
-## 1. Template facts
+## 1. Template geometry
 
 | Item | Value |
 |---|---|
 | Slide size | 960 × 540 pt (16:9, 13.33 × 7.5 in). **All coordinates below are in pt.** |
-| Slide 1 | Cover (layout `TITLE`): `shape[1]` = title, `shape[2]` = subtitle |
-| Slide 2 | Content (layout `Title and Content`): `shape[1]` = title, `shape[2]` = body, `shape[3]` = slide number |
-| Other layout | `1_Title and Content` (two body columns); prefer cloning slide 2 instead (see §5) |
-| Font | Helvetica Neue (theme fallback: Arial) |
-| Logos (master) | x 17–180, y 489–532. **Keep this area clear.** |
-| Slide number | x ≈ 905, y ≈ 508, 16 pt |
+| Background | White |
+| Font | Helvetica Neue |
+| Cover title | x 12, y 70.5, 936 × 188, 54 pt bold navy, centered |
+| Cover subtitle | x 12, y 291.8, 936 × 153.6, 24 pt, centered |
+| Content title | x 30, y 10.4, 900 × 57.6, 40 pt bold navy, left-aligned |
+| Duke logo | x 16.9, y 489.4, 76.6 × 43.2 |
+| FuNCtions Lab logo | x 110.2, y 489.4, 67.6 × 43.2 |
+| Slide number | x 905.3, y 508, 42.7 × 28.75, 16 pt black, right-aligned |
+
+**Keep the logo zone (x < 185, y > 480) clear.**
+
+In a deck from `new_deck.sh`: `shape[1]` is the title on every slide; the cover subtitle is `shape[@name=Subtitle]`; logos are `picture[@name=DukeLogo]` / `picture[@name=LabLogo]`; the number is `shape[@name=SlideNumber]`.
 
 ---
 
@@ -82,7 +96,7 @@ The workhorse is a **24 pt bold headline + 20 pt italic sub-line**: one concept,
 ## 4. Slide anatomy
 
 ```
-y≈10    Slide title — template placeholder shape[1], set align=left
+y≈10    Slide title — shape[1], left-aligned
 y=76    ┌──────────── content area: x 40–920, y 76–476 ────────────┐
 y=476   └──────────────────────────────────────────────────────────┘
 y=489   [Duke][FuNCtions]            footer (12 pt, right-aligned)   #
@@ -108,42 +122,45 @@ When 3–4 cards sit side by side, give every bullet pair the same height so row
 
 ## 5. Build workflow
 
-### Step 1 – Copy the template and create the slides
+### Step 1 – Create the deck
 
 ```bash
 SKILL_DIR=<this skill's folder>
 DECK=talk.pptx
-cp "$SKILL_DIR/FunctionsLab_Slides_Template.pptx" "$DECK"
-
-# Clone the pristine content slide BEFORE editing it (one clone per extra content slide).
-for i in $(seq 1 8); do officecli add "$DECK" / --from '/slide[2]'; done
+"$SKILL_DIR/scripts/new_deck.sh" "$DECK" 9    # cover + 9 content slides
 ```
 
-Cloning slide 2 keeps the layout, logos, and slide-number placeholder. (`add --type slide --prop layout=…` does **not** create the slide-number placeholder.)
+Need another slide later? Clone a blank content slide, then fix its number:
+
+```bash
+officecli add "$DECK" / --from '/slide[2]'
+officecli set "$DECK" '/slide[11]/shape[@name=SlideNumber]' --prop text=11
+```
+
+Slide numbers are plain text, so renumber after inserting, deleting, or reordering slides.
 
 ### Step 2 – Fill the cover
 
 ```bash
 officecli set "$DECK" '/slide[1]/shape[1]' --prop text="SPEAR-BF" --prop size=54
-officecli set "$DECK" '/slide[1]/shape[2]' --prop text="One-line tagline\nAuthor A, Author B, Author C\nIEEE DySPAN 2026"
+officecli set "$DECK" '/slide[1]/shape[@name=Subtitle]' --prop text="One-line tagline\nAuthor A, Author B, Author C\nIEEE DySPAN 2026"
 ```
 
-Then style the subtitle lines per §3 with `set '/slide[1]/shape[2]/paragraph[N]'`. Optional hero photo of the real setup, faded behind the text:
+Then style the subtitle lines per §3 with `set '/slide[1]/shape[@name=Subtitle]/paragraph[N]'`. Optional hero photo of the real setup, faded behind the text:
 
 ```bash
-officecli add "$DECK" '/slide[1]' --type picture --prop src=/abs/path/setup.jpg \
+officecli add "$DECK" '/slide[1]' --type picture --prop name=Hero --prop src=/abs/path/setup.jpg \
   --prop x=0 --prop y=0 --prop width=960pt --prop height=480pt --prop opacity=0.15
-officecli move "$DECK" '/slide[1]/picture[1]' --index 0    # send to back
+officecli move "$DECK" '/slide[1]/picture[@name=Hero]' --index 0    # send to back
 ```
 
-### Step 3 – Add chrome to every content slide (batch)
+### Step 3 – Title and footer on every content slide (batch)
 
-Set the title **before** removing the body placeholder (positions shift after a remove). Name your shapes and address them with `shape[@name=…]` afterwards.
+Name every shape you add and address it with `shape[@name=…]` afterwards.
 
 ```json
 [
- {"command":"set","path":"/slide[2]/shape[1]","props":{"text":"Motivation & Gap","align":"left"}},
- {"command":"remove","path":"/slide[2]/shape[2]"},
+ {"command":"set","path":"/slide[2]/shape[1]","props":{"text":"Motivation & Gap"}},
  {"command":"add","parent":"/slide[2]","type":"shape","props":{"name":"Footer","x":"190pt","y":"508pt","width":"700pt","height":"22pt","fill":"none","line":"none","text":"SPEAR-BF · IEEE DySPAN 2026","font":"Helvetica Neue","size":"12","color":"5A6A7A","align":"right","valign":"bottom"}}
 ]
 ```
@@ -222,16 +239,17 @@ Each row is a role the talk must play. Fold or expand slides to fit the time slo
 
 | Problem | Fix |
 |---|---|
-| `shape[@phType=title]` fails in a path | Use `shape[1]` (title), `shape[2]` (body), `shape[3]` (slide number) on a fresh clone, or `@id=` / `@name=` |
-| Editing slide 2 before cloning | Clone first; otherwise every copy inherits the edits |
-| Paths shift after `remove` | Set placeholders first, then remove; address your own shapes by `@name=` |
+| `shape[@phType=title]` fails in a path | Use `shape[1]` for the title, `@name=` for everything else |
+| Cloning a slide that already has content | Clone a blank content slide; otherwise the copy inherits the edits |
+| Slide numbers wrong after reordering | They are plain text: update every `shape[@name=SlideNumber]` |
+| Paths shift after `remove` | Address shapes by `@name=`, not position |
 | `$` vanishes in text | Use single quotes or a batch JSON file |
 | Picture not found in batch | Use an absolute `src` path |
 | Screenshot or other tools see stale content | `officecli close` (or `save`) first |
 
 ## Checklist
 
-- [ ] Built from `FunctionsLab_Slides_Template.pptx`; logos and slide numbers intact
+- [ ] Built with `scripts/new_deck.sh`; logos intact and slide numbers in order
 - [ ] Every content slide has a left-aligned title and the footer `<paper short title> · IEEE <venue>`
 - [ ] Readable text ≥ 18 pt; captions 18 pt `222233`; no "Fig. N."
 - [ ] No color stripes, accent bars, or underlines anywhere
